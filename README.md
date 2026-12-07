@@ -2,40 +2,37 @@
 
 **Prase Audio Project** – analog-style BBD chorus inspired by the EHX Small Clone.
 
+Not affiliated with Electro-Harmonix.
+
+## Controls
+
+| Control | Role |
+|---------|------|
+| **Rate** | LFO speed (~0.08–8 Hz) |
+| **Depth** | Modulation amount (depth-pot mod) |
+| **Mix** | Wet level |
+| **IN / OUT** | DAW input/output trim (±24 dB) |
+| **Footswitch** | Bypass |
+
+## Presets
+
+- **Init** – balanced starting point
+- **Deep Wave** – slow + heavy depth (classic SC vibe)
+- **Shimmer** – faster, lighter modulation
+
 ## Circuit basis
 
-From the provided schematic (Small Clone + depth pot mod):
+MN3007-style modulated delay, CD4047/LM358-inspired LFO, reconstruction filter, soft BBD character. See `Source/CircuitModel.h`.
 
-| Block | Hardware | Model approach |
-|-------|----------|----------------|
-| Input | 4558 buffer | Soft drive + light pre-emphasis |
-| Clock | CD4047 + Rate pot | LFO rate 0.08–8 Hz |
-| LFO | LM358 triangle-ish | Triangle + soft edges |
-| Delay | MN3007 (1024-stage BBD) | Modulated delay ~4–15 ms |
-| Depth | Switch or B10k pot mod | Continuous depth 0–1 |
-| Output | Reconstruction + mix | 2-pole LP + dry/wet |
+## Build
 
-## Controls (target UI)
+```bash
+cmake -B build -G "Visual Studio 17 2022" -A x64
+cmake --build build --config Release --parallel
+```
 
-- **Rate** – LFO speed (maps to CD4047 timing)
-- **Depth** – modulation amount (depth pot mod; original is 2-way switch)
-- **Mix** (optional) – wet level
-- Footswitch + status LED
-
-## Branding
-
-- Name: **PAP Come Chorus**
-- By: **Prase Audio Project**
-- UI target: classic Small Clone layout (black chassis, purple label plate, Rate knob, Depth control, footswitch)
-
-## Status
-
-- [x] Circuit model v1 (BBD-style modulated delay + LFO)
-- [ ] JUCE processor / editor shell
-- [ ] UI matching original Small Clone proportions
-- [ ] Presets (e.g. Kurt-style deep chorus)
-- [ ] Build workflow
+Windows VST3 + Standalone via GitHub Actions workflow.
 
 ## License
 
-All rights reserved – Prase Audio Project.
+All rights reserved © Prase Audio Project
