@@ -10,7 +10,8 @@ FetchContent_Declare(JUCE
 FetchContent_MakeAvailable(JUCE)
 
 juce_add_plugin(PAPComeChorus
-  COMPANY_NAME "Prase Audio Project"
+  COMPANY_NAME "PraseAudio"
+  BUNDLE_ID com.praseaudio.papcomechorus
   PLUGIN_MANUFACTURER_CODE Pras
   PLUGIN_CODE Papc
   FORMATS VST3 Standalone
